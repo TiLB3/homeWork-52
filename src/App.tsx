@@ -3,31 +3,45 @@ import Card from "./components/Card/Card.tsx";
 import {useState} from "react";
 import CardDeck from "./lib/CardDeck.ts";
 
+
 const App = () => {
-  const [deck, setDeck] = useState<CardType[]>([])
+  const [handDeck, setHandDeck] = useState<CardType[]>([]);
+  const [deck, setDeck] = useState<CardDeck>(new CardDeck());
 
-  const distributeDeck = () => {
-    const getFiveCards = new CardDeck().getCards(5);
+  const distributeHandDeck = () => {
+    const getFiveCards = deck.getCards(5);
 
-    setDeck(getFiveCards);
+    setHandDeck(getFiveCards);
+  }
+
+  const updateDeck = () => {
+    setDeck(new CardDeck());
   }
 
   return (
     <>
-      {deck.length > 0 ?
-        <div className={"playingCards faceImages"}>
-          {deck.map((card: CardType) => (
-            <Card
-              key={card.suit + card.rank}
-              rank={card.rank}
-              suit={card.suit}
-            />
-          ))}
-        </div> :
+      {deck.cardDeck.length > 4 ?
+        <div>
+          <div className={"playingCards faceImages"}>
+            {handDeck.map((card: CardType) => (
+              <Card
+                key={card.suit + card.rank}
+                rank={card.rank}
+                suit={card.suit}
+              />
+            ))}
+          </div>
+          <button
+            type={"button"}
+            onClick={distributeHandDeck}
+          >distribute deck
+          </button>
+        </div>
+        :
         <button
           type={"button"}
-          onClick={distributeDeck}
-        >distribute deck</button>
+          onClick={updateDeck}
+        >Update deck</button>
       }
     </>
   );
