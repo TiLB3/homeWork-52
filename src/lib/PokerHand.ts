@@ -12,7 +12,7 @@ class PokerHand {
   }
 
   getOutcome() {
-    let combinationHand = 'Combination of round: ';
+    let combinationHand = '';
     const allCardRanks: allCard = {
       '2': 0,
       '3': 0,

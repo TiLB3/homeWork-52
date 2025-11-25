@@ -1,0 +1,44 @@
+body,html {
+  margin: 0;
+  width: 100vh;
+  height: 100vh;
+}
+
+.app {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 423px;
+}
+
+.cards-info {
+  text-align: center;
+  font-size: 26px;
+  opacity: 0.8;
+  color: black;
+  padding: 20px 0;
+  border-top: 2px solid black;
+}
+
+.cards-wrapper {
+  display: grid;
+  border-top: 2px solid black;
+  padding-top: 20px;
+}
+
+.btn {
+  font-size: 20px;
+  margin-top: 20px;
+  padding: 20px 30px;
+  background: transparent;
+  border: blue 1px solid;
+  border-radius: 10px;
+  color: blue;
+}
+
+.btn:hover {
+  background: blue;
+  color: white;
+  transition: 0.3s;
+}
